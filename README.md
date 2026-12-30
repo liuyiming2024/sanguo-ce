@@ -11,7 +11,7 @@
 ## 运行与校验
 
 ```bash
-npm test                 # 回归测试，以当期输出为准
+npm test                 # 以当期输出为准
 npm run check            # 地图/连通性/导航/指纹/旬循环/简算/镜像/包体/分包/画布/署名
 npm run smoke            # 本地服务 + 真 Chromium 烟测
 npm run sync:mp          # 改了 src/ 或 config/ 后刷新小程序逻辑层镜像
@@ -39,13 +39,26 @@ node scripts/strategy-sim.mjs    # 可选：四策略对演
 
 完整清单见 `docs/版本沿革与实测记录.md` 中的「目录」一节。
 
+## 当前验证实数（锚点）
+
+当期实测：**276 单测 / 35 文件全过**（`node --test tests/*.mjs` 口径），四策略对演走 `node scripts/strategy-sim.mjs`，逻辑层镜像刷新走 `npm run sync:mp`。八向素材落在 `assets/units/trooper.json` 与 `trooper-sheet.png`，由 manifest 按朝向换帧。各版本段里的数字都是当时快照，不是错，按各自版本读。
+
+全库严格零 Math.random 不成立；零随机只收紧到策略 / 战斗层零位图、零墙钟、零随机。
+
+### 当前结构补记
+
+v0.9.4 典籍与 C1 相关模块：`src/economy.js`（旬计簿与断粮减产）、`src/atlas.js`（典籍总揽）、`config/historica.json`（史料配置），与 `src/campaign.js`、`src/ai.js`、`src/field-resolve.js` 同属纯逻辑层。可交互格网由 `src/platform/mini-map.js` 的 `resolveMiniMapHit` 与视口相机承接，小程序侧镜像同步消费。
+
 ## 边界（不是待修的 bug）
+
 
 - 八向是 8 张离散帧最近邻量化，不是连续插值或 58° 斜俯视几何投影。
 - 步态由 `build_units.py` 几何派生，不是手绘逐帧；小缩放走 `drawTiny()` 轮廓档。
 - 小程序「最小可玩切片」只验逻辑层与零位图格网，皮、位图分包、真机 ESM 转译未启动。
 - P4 真分包未启用：webp 压缩方案已实测，但端侧解码与皮重写未真机验证。
-- `supabase/` 是零预算联机地基，与本机三席存档是两条线。
+- `supabase/` 是零预算联机地基；本机存档与 `supabase/` 是两条线，别混读。
+- 刚体旋转投影不是本库的八向实现方式，八向仍是 8 张离散帧最近邻量化；纯静态 Pages 无构建链，产物即仓库内容。
+- 战线推进（本轮边界再处理）：无人值守战斗由简算层收口，城池会易主，旧的「城数纹丝不动 / 没有自然终局」边界已不成立。
 - 长局系数由 200 旬对演与四策略对演定标，未经真人连续 100 旬以上对局。
 
 各版本段里的「验证 N 项 / 边界」都是当时快照，按各自版本读，**不要抄进当前清单**；当期实数见 `docs/版本沿革与实测记录.md` 顶部锚点。
