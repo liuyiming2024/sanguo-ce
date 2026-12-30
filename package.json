@@ -4,7 +4,7 @@
   "type": "module",
   "description": "三国策·官渡：建安五年章回剧情 + 工笔青绿栅格沙盘 + 城池布阵双时钟 + 零预算联机地基",
   "scripts": {
-    "test": "node --test tests/",
+    "test": "node --test tests/*.mjs",
     "check": "node scripts/check-map.mjs",
     "smoke": "node scripts/smoke.mjs",
     "sync:mp": "node scripts/sync-miniprogram.mjs",
